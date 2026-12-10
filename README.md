@@ -1,3 +1,5 @@
+
+cd "C:\Users\ARMAND\Downloads\SMA_Django_COMBINED_CRUD\SMA_Django"
 git add .
 git commit -m "add my name"
 git push
