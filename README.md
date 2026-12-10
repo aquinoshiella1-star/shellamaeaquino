@@ -1,3 +1,9 @@
+git add .
+git commit -m "add my name"
+git push
+run manage.py runserver
+
+
 # SMA_Django — Student and Teacher CRUD System
 
 One Django project containing both Student and Teacher CRUD modules, using one database.
