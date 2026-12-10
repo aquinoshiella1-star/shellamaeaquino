@@ -1,0 +1,22 @@
+databases:
+  - name: sma-django-db
+    plan: free
+    databaseName: sma_django
+    user: sma_django
+
+services:
+  - type: web
+    name: sma-django
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && gunicorn sma_django.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sma-django-db
+          property: connectionString
