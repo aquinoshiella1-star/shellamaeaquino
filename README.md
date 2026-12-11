@@ -3,8 +3,7 @@ cd "C:\Users\ARMAND\Downloads\SMA_Django_COMBINED_CRUD\SMA_Django"
 git add .
 git commit -m "add my name"
 git push
-run manage.py runserver
-
+python manage.py runserver
 
 # SMA_Django — Student and Teacher CRUD System
 

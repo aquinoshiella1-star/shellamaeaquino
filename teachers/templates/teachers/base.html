@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Management System shella mae aquino</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
         :root {
             --ink: #342344;
@@ -61,9 +63,13 @@
 
         .site-header .container,
         main > .container,
-        .site-footer .container { max-width: 1440px; }
+        .site-footer .container {
+            max-width: 1440px;
+        }
 
-        .teacher-form-page main > .teacher-form-page-content { max-width: 1440px; }
+        .teacher-form-page main > .teacher-form-page-content {
+            max-width: 1440px;
+        }
 
         .header-inner {
             position: relative;
@@ -87,9 +93,16 @@
 
         .brand:hover { color: var(--charcoal); }
 
-        .teacher-form-page .brand { font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; }
+        .teacher-form-page .brand {
+            font-size: 1rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
         .teacher-form-page .brand-mark,
-        .teacher-form-page .site-header::after { display: none; }
+        .teacher-form-page .site-header::after {
+            display: none;
+        }
 
         .brand-mark {
             display: grid;
@@ -117,12 +130,25 @@
             text-transform: uppercase;
         }
 
-        .header-actions { display: flex; align-items: center; gap: .75rem; }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            flex-wrap: wrap;
+        }
+
         .exit-link { padding: .4rem .8rem; }
 
-        main { flex: 1; padding-bottom: 6rem; }
+        main {
+            flex: 1;
+            padding-bottom: 6rem;
+        }
+
         main > .container { padding-top: 0; }
-        main > .container.mt-4 { margin-top: 1.25rem !important; }
+
+        main > .container.mt-4 {
+            margin-top: 1.25rem !important;
+        }
 
         h2 {
             margin-bottom: 1.5rem;
@@ -140,7 +166,12 @@
         }
 
         .form-page-heading { align-items: center; }
-        .page-heading-actions { display: flex; align-items: center; gap: .6rem; }
+
+        .page-heading-actions {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
 
         .eyebrow {
             margin-bottom: .45rem;
@@ -157,9 +188,21 @@
             letter-spacing: -.055em;
         }
 
-        .page-description { margin: .45rem 0 0; color: var(--muted); }
-        .add-teacher-button { align-self: center; flex-shrink: 0; padding: .75rem 1rem; }
-        .add-teacher-button span { margin-right: .35rem; font-size: 1.2em; }
+        .page-description {
+            margin: .45rem 0 0;
+            color: var(--muted);
+        }
+
+        .add-teacher-button {
+            align-self: center;
+            flex-shrink: 0;
+            padding: .75rem 1rem;
+        }
+
+        .add-teacher-button span {
+            margin-right: .35rem;
+            font-size: 1.2em;
+        }
 
         .summary-grid {
             display: grid;
@@ -177,11 +220,49 @@
             box-shadow: 0 10px 28px rgb(91 58 154 / 7%);
         }
 
-        .summary-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .82rem; font-weight: 600; }
-        .summary-icon { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border: 0; border-radius: 50%; background: var(--soft-gray); color: var(--ink); }
-        .summary-icon svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-        .summary-card strong { display: block; margin-top: .45rem; font-size: 1.7rem; line-height: 1; letter-spacing: -.05em; }
-        .summary-card p { margin: .35rem 0 0; color: var(--muted); font-size: .75rem; }
+        .summary-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: .82rem;
+            font-weight: 600;
+        }
+
+        .summary-icon {
+            display: grid;
+            width: 1.8rem;
+            height: 1.8rem;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: var(--soft-gray);
+            color: var(--ink);
+        }
+
+        .summary-icon svg {
+            width: 1rem;
+            height: 1rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: .45rem;
+            font-size: 1.7rem;
+            line-height: 1;
+            letter-spacing: -.05em;
+        }
+
+        .summary-card p {
+            margin: .35rem 0 0;
+            color: var(--muted);
+            font-size: .75rem;
+        }
 
         .filter-panel {
             display: grid;
@@ -199,6 +280,7 @@
         .filter-actions { display: flex; gap: .5rem; }
 
         .filter-search { position: relative; }
+
         .filter-search svg {
             position: absolute;
             top: 50%;
@@ -222,9 +304,30 @@
             background-color: var(--paper);
         }
 
-        .filter-actions .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.8rem; padding-right: 1rem; padding-left: 1rem; border-radius: 999px; }
-        .filter-actions .btn-secondary { border: 1px solid var(--line); }
-        .filter-actions svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+        .filter-actions .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            min-height: 2.8rem;
+            padding-right: 1rem;
+            padding-left: 1rem;
+            border-radius: 999px;
+        }
+
+        .filter-actions .btn-secondary {
+            border: 1px solid var(--line);
+        }
+
+        .filter-actions svg {
+            width: .9rem;
+            height: .9rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
 
         .records-panel {
             overflow: hidden;
@@ -234,9 +337,27 @@
             box-shadow: 0 14px 34px rgb(91 58 154 / 8%);
         }
 
-        .records-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; }
-        .records-heading h2 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; }
-        .records-heading p { margin: .25rem 0 0; color: var(--muted); font-size: .8rem; }
+        .records-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.1rem 1.25rem;
+        }
+
+        .records-heading h2 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .records-heading p {
+            margin: .25rem 0 0;
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
         .page-status { color: var(--muted); font-size: .8rem; }
 
         .table-responsive {
@@ -246,9 +367,18 @@
             border-top: 0;
         }
 
-        .table { margin-bottom: 0; color: var(--ink); vertical-align: middle; }
-        .table { font-size: .84rem; }
-        .table > :not(caption) > * > * { padding: .68rem .85rem; border: 0; }
+        .table {
+            margin-bottom: 0;
+            color: var(--ink);
+            vertical-align: middle;
+            font-size: .84rem;
+        }
+
+        .table > :not(caption) > * > * {
+            padding: .68rem .85rem;
+            border: 0;
+        }
+
         .table thead th {
             padding-top: .7rem;
             padding-bottom: .7rem;
@@ -261,12 +391,31 @@
             white-space: nowrap;
         }
 
-        .table tbody > tr > * { background: var(--paper); color: var(--ink); }
+        .table tbody > tr > * {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
         .table tbody tr { transition: background-color .15s ease; }
-        .table tbody tr:hover > * { background: #F8F5FC; color: var(--ink); }
-        .teacher-id-cell { color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+        .table tbody tr:hover > * {
+            background: #F8F5FC;
+            color: var(--ink);
+        }
+
+        .teacher-id-cell {
+            color: var(--muted);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
         .action-cell { white-space: nowrap; }
-        .empty-state { padding: 2.5rem !important; color: var(--muted) !important; text-align: center; }
+
+        .empty-state {
+            padding: 2.5rem !important;
+            color: var(--muted) !important;
+            text-align: center;
+        }
 
         form:not(.row) {
             padding: 1.5rem;
@@ -276,38 +425,145 @@
             box-shadow: 0 16px 38px rgb(0 0 0 / 6%);
         }
 
-        form:not(.row) label { margin-bottom: .4rem; font-weight: 600; }
-        .form-control, .form-select { border-color: var(--line); border-radius: .55rem; color: var(--ink); }
+        form:not(.row) label {
+            margin-bottom: .4rem;
+            font-weight: 600;
+        }
 
-        .teacher-form { max-width: 920px; margin-right: auto; margin-left: auto; padding: 1.25rem; }
-        .teacher-form-grid { display: grid; grid-template-columns: 1fr; gap: .9rem; }
-        .form-field label { display: block; margin-bottom: .45rem; color: var(--ink); font-size: .9rem; font-weight: 600; }
+        .form-control,
+        .form-select {
+            border-color: var(--line);
+            border-radius: .55rem;
+            color: var(--ink);
+        }
+
+        .teacher-form {
+            max-width: 920px;
+            margin-right: auto;
+            margin-left: auto;
+            padding: 1.25rem;
+        }
+
+        .teacher-form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: .9rem;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: .45rem;
+            color: var(--ink);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
         .required-mark { margin-left: .2rem; color: var(--charcoal); }
-        .optional-mark { margin-left: .25rem; color: var(--muted); font-size: .75rem; font-weight: 400; }
-        .teacher-form .form-control, .teacher-form .form-select { min-height: 2.55rem; }
-        .teacher-form-actions { display: flex; gap: .6rem; margin-top: 1.1rem; }
-        .teacher-form-actions .btn-secondary { border: 0; background: var(--soft-gray); }
-        .teacher-form .errorlist { margin: .35rem 0 0; padding: 0; color: var(--charcoal); font-size: .8rem; list-style: none; }
-        .delete-summary { padding: 1rem; border-radius: .7rem; background: var(--canvas); }
-        .delete-summary p { margin: 0 0 .4rem; color: var(--muted); }
+
+        .optional-mark {
+            margin-left: .25rem;
+            color: var(--muted);
+            font-size: .75rem;
+            font-weight: 400;
+        }
+
+        .teacher-form .form-control,
+        .teacher-form .form-select {
+            min-height: 2.55rem;
+        }
+
+        .teacher-form-actions {
+            display: flex;
+            gap: .6rem;
+            margin-top: 1.1rem;
+        }
+
+        .teacher-form-actions .btn-secondary {
+            border: 0;
+            background: var(--soft-gray);
+        }
+
+        .teacher-form .errorlist {
+            margin: .35rem 0 0;
+            padding: 0;
+            color: var(--charcoal);
+            font-size: .8rem;
+            list-style: none;
+        }
+
+        .delete-summary {
+            padding: 1rem;
+            border-radius: .7rem;
+            background: var(--canvas);
+        }
+
+        .delete-summary p {
+            margin: 0 0 .4rem;
+            color: var(--muted);
+        }
+
         .delete-summary strong { font-size: 1.05rem; }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: var(--purple);
             box-shadow: 0 0 0 .2rem rgb(114 82 199 / 18%);
         }
 
-        .btn { border-radius: .55rem; font-weight: 600; transition: transform .15s ease, box-shadow .15s ease; }
+        .btn {
+            border-radius: .55rem;
+            font-weight: 600;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
         .btn:hover { transform: translateY(-1px); }
-        .btn-primary, .btn-danger { border-color: var(--purple); background: var(--purple); color: var(--paper); box-shadow: 0 7px 16px rgb(114 82 199 / 18%); }
-        .btn-primary:hover, .btn-danger:hover { border-color: var(--purple-dark); background: var(--purple-dark); color: var(--paper); }
-        .btn-secondary, .btn-warning { border-color: var(--line); background: var(--soft-gray); color: var(--ink); }
-        .btn-secondary:hover, .btn-warning:hover { border-color: #CDBBE5; background: #E7DDF3; color: var(--ink); }
+
+        .btn-primary,
+        .btn-danger {
+            border-color: var(--purple);
+            background: var(--purple);
+            color: var(--paper);
+            box-shadow: 0 7px 16px rgb(114 82 199 / 18%);
+        }
+
+        .btn-primary:hover,
+        .btn-danger:hover {
+            border-color: var(--purple-dark);
+            background: var(--purple-dark);
+            color: var(--paper);
+        }
+
+        .btn-secondary,
+        .btn-warning {
+            border-color: var(--line);
+            background: var(--soft-gray);
+            color: var(--ink);
+        }
+
+        .btn-secondary:hover,
+        .btn-warning:hover {
+            border-color: #CDBBE5;
+            background: #E7DDF3;
+            color: var(--ink);
+        }
 
         .pagination { margin-top: 1.4rem; }
-        .page-link { border-color: transparent; color: var(--purple-dark); }
-        .page-link:hover { background: var(--soft-gray); color: var(--ink); }
-        .page-item.active .page-link { border-color: var(--purple); background: var(--purple); color: var(--paper); }
+
+        .page-link {
+            border-color: transparent;
+            color: var(--purple-dark);
+        }
+
+        .page-link:hover {
+            background: var(--soft-gray);
+            color: var(--ink);
+        }
+
+        .page-item.active .page-link {
+            border-color: var(--purple);
+            background: var(--purple);
+            color: var(--paper);
+        }
 
         .site-footer {
             position: fixed;
@@ -330,35 +586,99 @@
             .summary-grid { grid-template-columns: 1fr; }
             .summary-card { min-height: 0; }
             .filter-panel { grid-template-columns: 1fr 1fr; }
-            .filter-search, .filter-actions { grid-column: 1 / -1; }
+            .filter-search,
+            .filter-actions { grid-column: 1 / -1; }
         }
 
         @media (max-width: 575.98px) {
-            .header-note { padding: .35rem .5rem; font-size: .56rem; letter-spacing: .08em; }
-            .brand { gap: .55rem; font-size: 1rem; }
-            .brand-mark { width: 2rem; height: 2rem; }
-            .page-heading { align-items: flex-start; flex-direction: column; gap: .8rem; }
+            .header-note {
+                padding: .35rem .5rem;
+                font-size: .56rem;
+                letter-spacing: .08em;
+            }
+
+            .brand {
+                gap: .55rem;
+                font-size: 1rem;
+            }
+
+            .brand-mark {
+                width: 2rem;
+                height: 2rem;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: .8rem;
+            }
+
             .add-teacher-button { align-self: flex-start; }
             .form-page-heading { align-items: flex-start; }
             .page-heading-actions { width: 100%; flex-wrap: wrap; }
             .teacher-form { padding: 1rem; }
             .filter-panel { grid-template-columns: 1fr; }
-            .filter-search, .filter-actions { grid-column: auto; }
+            .filter-search,
+            .filter-actions { grid-column: auto; }
             .filter-actions .btn { flex: 1; }
+
+            .header-actions { gap: .35rem; }
+            .header-actions .btn { font-size: .75rem; }
         }
     </style>
 </head>
+
 <body class="{% block body_class %}{% endblock %}">
+
     <header class="site-header">
         <div class="container header-inner">
+
             <a class="brand" href="{% url 'teacher_list' %}">
                 <span class="brand-mark" aria-hidden="true">T</span>
-                <span>TEACHER MANAGEMENT SYSTEM</span>
+                <span>TEACHER MANAGEMENT SYSTEM shella mae</span>
             </a>
+
             <div class="header-actions">
-                <span class="header-note">Teacher Portal</span>
-                <a class="btn btn-secondary exit-link" href="/">Exit</a>
+
+                <span class="header-note">
+                    Teacher Portal
+                </span>
+
+                {% if user.is_authenticated %}
+
+                    <span class="fw-semibold">
+                        Welcome, {{ user.username }}
+                    </span>
+
+                    <form method="POST"
+                          action="{% url 'logout' %}"
+                          style="margin:0; padding:0; border:0; background:transparent; box-shadow:none;">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-secondary exit-link">
+                            Logout
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}"
+                       class="btn btn-primary">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-secondary">
+                        Register
+                    </a>
+
+                {% endif %}
+
             </div>
+
         </div>
     </header>
 
@@ -367,10 +687,12 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">Copyright &copy; SMA_Django 2026</div>
+        <div class="container">
+            Copyright &copy; SMA_Django 2026
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
-

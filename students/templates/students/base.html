@@ -727,15 +727,47 @@
                 <span>{% block brand_name %}STUDENT MANAGEMENT SYSTEM{% endblock %}</span>
             </a>
 
-            <div class="header-actions">
-                <span class="header-note">
-                    {% block header_note %}Student Portal{% endblock %}
-                </span>
+     
+<div class="header-actions">
+    <span class="header-note">
+        {% block header_note %}Student Portal{% endblock %}
+    </span>
 
-                {% block exit_link %}
-                <a class="btn btn-secondary exit-link" href="/">Exit</a>
-                {% endblock %}
-            </div>
+    {% block exit_link %}
+        {% if user.is_authenticated %}
+
+            <span class="fw-semibold">
+                Welcome, {{ user.username }}
+            </span>
+
+            <form method="POST"
+                  action="{% url 'logout' %}"
+                  style="margin:0; padding:0; border:0; background:transparent; box-shadow:none;">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn btn-secondary exit-link">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}"
+               class="btn btn-primary">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="btn btn-secondary">
+                Register
+            </a>
+
+        {% endif %}
+    {% endblock %}
+</div>
+
 
         </div>
     </header>
